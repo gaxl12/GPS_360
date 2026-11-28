@@ -3,7 +3,9 @@ package mx.edu.uth.gps360;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -22,6 +24,8 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
 
     private EditText variableCampoUser;
     private EditText variableCampoPassword;
+    private Button variableBotonEntrar;
+    private ProgressBar variableCargando;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +40,8 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
 
         variableCampoUser = findViewById(R.id.campoUser);
         variableCampoPassword = findViewById(R.id.campoPassword);
+        variableBotonEntrar = findViewById(R.id.button);
+        variableCargando = findViewById(R.id.cargando);
     }
 
     public void ingresar(View v) {
@@ -48,11 +54,25 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
         }
 
         Call<AccesoResponse> call = ApiClient.getService().validaAcceso(usuario, password);
+        mostrarCargando();
         call.enqueue(this);
+    }
+
+    private void mostrarCargando() {
+        variableBotonEntrar.setEnabled(false);
+        variableBotonEntrar.setText(R.string.validando);
+        variableCargando.setVisibility(View.VISIBLE);
+    }
+
+    private void ocultarCargando() {
+        variableBotonEntrar.setEnabled(true);
+        variableBotonEntrar.setText(R.string.entrar);
+        variableCargando.setVisibility(View.GONE);
     }
 
     @Override
     public void onResponse(Call<AccesoResponse> call, Response<AccesoResponse> response) {
+        ocultarCargando();
         if (response.isSuccessful()) {
             AccesoResponse datos = response.body();
 
@@ -76,6 +96,7 @@ public class MainActivity extends AppCompatActivity implements Callback<AccesoRe
 
     @Override
     public void onFailure(Call<AccesoResponse> call, Throwable t) {
+        ocultarCargando();
         Toast.makeText(this, R.string.error_conexion, Toast.LENGTH_LONG).show();
     }
 }
