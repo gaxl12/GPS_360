@@ -8,4 +8,11 @@
     <string name="name">Usuario</string>
     <string name="password">Contraseña</string>
     <string name="entrar">Entrar</string>
+    <string name="campos_obligatorios">Captura tu usuario y contraseña</string>
+    <string name="datos_incorrectos">Datos de acceso incorrectos</string>
+    <string name="error_servidor">Error al consultar el servidor</string>
+    <string name="error_conexion">Error de conexión</string>
+
+    <!-- Menú principal -->
+    <string name="bienvenido_usuario">Bienvenido, %1$s</string>
 </resources>
