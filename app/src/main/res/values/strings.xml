@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">GPS_360</string>
+
+    <!-- Pantalla de bienvenida -->
+    <string name="bienvenida_titulo">GPS 360</string>
+    <string name="bienvenida_subtitulo">Registro de trayectos con GPS</string>
+    <string name="logo_desc">Logo de GPS 360</string>
+    <string name="name">Usuario</string>
+    <string name="password">Contraseña</string>
+    <string name="entrar">Entrar</string>
 </resources>
