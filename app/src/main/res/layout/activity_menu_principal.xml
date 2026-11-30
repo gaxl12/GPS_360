@@ -9,12 +9,59 @@
     android:padding="24dp"
     tools:context=".MenuPrincipalActivity">
 
+    <ImageView
+        android:id="@+id/logoMenu"
+        android:layout_width="130dp"
+        android:layout_height="130dp"
+        android:contentDescription="@string/logo_desc"
+        android:src="@mipmap/ic_launcher" />
+
     <TextView
-        android:id="@+id/textoBienvenida"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        tools:text="Bienvenido, cjuarez" />
+        android:layout_marginTop="12dp"
+        android:text="@string/bienvenida"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/textoUsuario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:textSize="18sp"
+        tools:text="Username: cjuarez" />
+
+    <TextView
+        android:id="@+id/textoNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="18sp"
+        tools:text="Nombre: Carlos" />
+
+    <TextView
+        android:id="@+id/textoApellido"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="18sp"
+        tools:text="Apellido paterno: Juárez" />
+
+    <TextView
+        android:id="@+id/textoCorreo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="18sp"
+        tools:text="Correo electrónico: cjuarez@uth.edu.mx" />
+
+    <TextView
+        android:id="@+id/textoPerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="18sp"
+        tools:text="Id de perfil: 1" />
 
 </LinearLayout>

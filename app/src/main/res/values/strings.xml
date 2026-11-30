@@ -15,5 +15,10 @@
     <string name="error_conexion">Error de conexión</string>
 
     <!-- Menú principal -->
-    <string name="bienvenido_usuario">Bienvenido, %1$s</string>
+    <string name="bienvenida">Bienvenido</string>
+    <string name="username">Username: %1$s</string>
+    <string name="nombre">Nombre: %1$s</string>
+    <string name="apellido">Apellido paterno: %1$s</string>
+    <string name="correo">Correo electrónico: %1$s</string>
+    <string name="perfil">Id de perfil: %1$s</string>
 </resources>

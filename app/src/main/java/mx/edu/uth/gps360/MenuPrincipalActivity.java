@@ -23,8 +23,25 @@ public class MenuPrincipalActivity extends AppCompatActivity {
         });
 
         String usuario = getIntent().getStringExtra("usuario");
+        if (usuario == null) {
+            finish();
+            return;
+        }
 
-        TextView textoBienvenida = findViewById(R.id.textoBienvenida);
-        textoBienvenida.setText(getString(R.string.bienvenido_usuario, usuario));
+        String nombre = getIntent().getStringExtra("nombre");
+        String apellidoPaterno = getIntent().getStringExtra("apellidoPaterno");
+        String correo = getIntent().getStringExtra("correo");
+        int idPerfil = getIntent().getIntExtra("idPerfil", 0);
+
+        ((TextView) findViewById(R.id.textoUsuario))
+                .setText(getString(R.string.username, usuario));
+        ((TextView) findViewById(R.id.textoNombre))
+                .setText(getString(R.string.nombre, nombre));
+        ((TextView) findViewById(R.id.textoApellido))
+                .setText(getString(R.string.apellido, apellidoPaterno));
+        ((TextView) findViewById(R.id.textoCorreo))
+                .setText(getString(R.string.correo, correo));
+        ((TextView) findViewById(R.id.textoPerfil))
+                .setText(getString(R.string.perfil, String.valueOf(idPerfil)));
     }
 }
