@@ -1,5 +1,6 @@
 package mx.edu.uth.gps360;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
@@ -49,7 +50,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
 
         String[] elementos = new String[]{
                 getString(R.string.registrar_coordenadas),
-                getString(R.string.ver_trayectos),
+                getString(R.string .ver_trayectos),
                 getString(R.string.ver_mapa),
                 getString(R.string.cerrar_sesion)
         };
@@ -59,9 +60,13 @@ public class MenuPrincipalActivity extends AppCompatActivity {
                 this, android.R.layout.simple_list_item_1, elementos);
         listaMenu.setAdapter(adaptador);
         listaMenu.setOnItemClickListener((adapterView, view, position, id) -> {
-            if (position == 3) {
+            if (position == 0) {
+                Intent i = new Intent(this, TrayectoActivity.class);
+                i.putExtra("usuario",usuario);
+                startActivity(i);
+            } else if (position==3) {
                 finish();
-            } else {
+            }else{
                 Toast.makeText(this, R.string.modulo_en_preparacion, Toast.LENGTH_SHORT).show();
             }
         });
