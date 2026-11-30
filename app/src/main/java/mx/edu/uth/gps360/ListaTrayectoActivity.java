@@ -1,11 +1,17 @@
 package mx.edu.uth.gps360;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.PopupMenu;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import mx.edu.uth.gps360.adapters.TrayectoAdapter;
 import mx.edu.uth.gps360.dto.Trayecto;
@@ -18,9 +24,12 @@ import retrofit2.Response;
 public class ListaTrayectoActivity extends AppCompatActivity {
 
     private RecyclerView rvTrayectos;
+    private EditText etBuscar;
+    private ImageButton btnOrdenar;
     private TrayectoAdapter adapter;
     private List<Trayecto> listaOriginal = new ArrayList<>();
-    private String usuarioActual = "cjuarez"; // Usuario por defecto si no llega por Intent
+    private List<Trayecto> listaFiltrada = new ArrayList<>();
+    private String usuarioActual = "cjuarez";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,11 +41,84 @@ public class ListaTrayectoActivity extends AppCompatActivity {
         }
 
         rvTrayectos = findViewById(R.id.rvTrayectos);
+        etBuscar = findViewById(R.id.etBuscarTrayecto);
+        btnOrdenar = findViewById(R.id.btnOrdenarTrayectos);
+
         rvTrayectos.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new TrayectoAdapter(listaOriginal);
+        adapter = new TrayectoAdapter(listaFiltrada);
         rvTrayectos.setAdapter(adapter);
 
+        configurarBuscador();
+        configurarOrdenamiento();
         cargarTrayectos();
+    }
+
+    private void configurarBuscador() {
+        etBuscar.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filtrarLista(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+    }
+
+    private void filtrarLista(String texto) {
+        listaFiltrada.clear();
+        if (texto == null || texto.trim().isEmpty()) {
+            listaFiltrada.addAll(listaOriginal);
+        } else {
+            String busqueda = texto.toLowerCase().trim();
+            for (Trayecto t : listaOriginal) {
+                if (t.getNombre() != null && t.getNombre().toLowerCase().contains(busqueda)) {
+                    listaFiltrada.add(t);
+                }
+            }
+        }
+        adapter.actualizarLista(listaFiltrada);
+    }
+
+    private void configurarOrdenamiento() {
+        btnOrdenar.setOnClickListener(v -> {
+            PopupMenu popup = new PopupMenu(this, btnOrdenar);
+            popup.getMenu().add(0, 1, 0, "Más recientes primero");
+            popup.getMenu().add(0, 2, 1, "Más antiguos primero");
+            popup.getMenu().add(0, 3, 2, "Nombre (A - Z)");
+
+            popup.setOnMenuItemClickListener(item -> {
+                switch (item.getItemId()) {
+                    case 1:
+                        Collections.sort(listaFiltrada, (a, b) -> {
+                            String f1 = a.getFechaCreacion() != null ? a.getFechaCreacion() : "";
+                            String f2 = b.getFechaCreacion() != null ? b.getFechaCreacion() : "";
+                            return f2.compareTo(f1);
+                        });
+                        break;
+                    case 2:
+                        Collections.sort(listaFiltrada, (a, b) -> {
+                            String f1 = a.getFechaCreacion() != null ? a.getFechaCreacion() : "";
+                            String f2 = b.getFechaCreacion() != null ? b.getFechaCreacion() : "";
+                            return f1.compareTo(f2);
+                        });
+                        break;
+                    case 3:
+                        Collections.sort(listaFiltrada, (a, b) -> {
+                            String n1 = a.getNombre() != null ? a.getNombre() : "";
+                            String n2 = b.getNombre() != null ? b.getNombre() : "";
+                            return n1.compareToIgnoreCase(n2);
+                        });
+                        break;
+                }
+                adapter.actualizarLista(listaFiltrada);
+                return true;
+            });
+            popup.show();
+        });
     }
 
     private void cargarTrayectos() {
@@ -44,12 +126,11 @@ public class ListaTrayectoActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<TrayectoResponse> call, Response<TrayectoResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    // Verifica que getTrayectos() sea el getter en TrayectoResponse.java
                     List<Trayecto> datos = response.body().getTrayectos();
                     if (datos != null) {
                         listaOriginal.clear();
                         listaOriginal.addAll(datos);
-                        adapter.actualizarLista(listaOriginal);
+                        filtrarLista(etBuscar.getText().toString());
                     }
                 } else {
                     Toast.makeText(ListaTrayectoActivity.this, "Error al obtener trayectos", Toast.LENGTH_SHORT).show();
