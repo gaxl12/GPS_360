@@ -1,5 +1,6 @@
 package mx.edu.uth.gps360;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -14,6 +15,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import mx.edu.uth.gps360.adapters.TrayectoAdapter;
+import mx.edu.uth.gps360.dto.EliminarTrayectoResponse;
+import mx.edu.uth.gps360.dto.RenombrarTrayectoResponse;
 import mx.edu.uth.gps360.dto.Trayecto;
 import mx.edu.uth.gps360.dto.TrayectoResponse;
 import mx.edu.uth.gps360.ws.ApiClient;
@@ -45,12 +48,90 @@ public class ListaTrayectoActivity extends AppCompatActivity {
         btnOrdenar = findViewById(R.id.btnOrdenarTrayectos);
 
         rvTrayectos.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new TrayectoAdapter(listaFiltrada);
+        adapter = new TrayectoAdapter(listaFiltrada, new TrayectoAdapter.OnTrayectoActionListener() {
+            @Override
+            public void onRenombrar(Trayecto trayecto) {
+                mostrarDialogoRenombrar(trayecto);
+            }
+
+            @Override
+            public void onEliminar(Trayecto trayecto) {
+                mostrarDialogoEliminar(trayecto);
+            }
+        });
         rvTrayectos.setAdapter(adapter);
 
         configurarBuscador();
         configurarOrdenamiento();
         cargarTrayectos();
+    }
+
+    private void mostrarDialogoRenombrar(Trayecto trayecto) {
+        EditText input = new EditText(this);
+        input.setText(trayecto.getNombre());
+        input.setSelection(input.getText().length());
+
+        new AlertDialog.Builder(this)
+                .setTitle("Renombrar trayecto")
+                .setMessage("Ingresa el nuevo nombre:")
+                .setView(input)
+                .setPositiveButton("Guardar", (dialog, which) -> {
+                    String nuevoNombre = input.getText().toString().trim();
+                    if (!nuevoNombre.isEmpty() && !nuevoNombre.equals(trayecto.getNombre())) {
+                        renombrarTrayectoEnServidor(trayecto, nuevoNombre);
+                    }
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void renombrarTrayectoEnServidor(Trayecto trayecto, String nuevoNombre) {
+        ApiClient.getService().renombrarTrayecto(usuarioActual, trayecto.getNombre(), nuevoNombre)
+                .enqueue(new Callback<RenombrarTrayectoResponse>() {
+                    @Override
+                    public void onResponse(Call<RenombrarTrayectoResponse> call, Response<RenombrarTrayectoResponse> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            Toast.makeText(ListaTrayectoActivity.this, "Trayecto renombrado", Toast.LENGTH_SHORT).show();
+                            cargarTrayectos();
+                        } else {
+                            Toast.makeText(ListaTrayectoActivity.this, "No se pudo renombrar", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<RenombrarTrayectoResponse> call, Throwable t) {
+                        Toast.makeText(ListaTrayectoActivity.this, "Error de red: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
+
+    private void mostrarDialogoEliminar(Trayecto trayecto) {
+        new AlertDialog.Builder(this)
+                .setTitle("Eliminar trayecto")
+                .setMessage("¿Seguro que deseas eliminar \"" + trayecto.getNombre() + "\"?")
+                .setPositiveButton("Eliminar", (dialog, which) -> eliminarTrayectoEnServidor(trayecto))
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void eliminarTrayectoEnServidor(Trayecto trayecto) {
+        ApiClient.getService().eliminarTrayecto(usuarioActual, trayecto.getNombre())
+                .enqueue(new Callback<EliminarTrayectoResponse>() {
+                    @Override
+                    public void onResponse(Call<EliminarTrayectoResponse> call, Response<EliminarTrayectoResponse> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            Toast.makeText(ListaTrayectoActivity.this, "Trayecto eliminado", Toast.LENGTH_SHORT).show();
+                            cargarTrayectos();
+                        } else {
+                            Toast.makeText(ListaTrayectoActivity.this, "No se pudo eliminar", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<EliminarTrayectoResponse> call, Throwable t) {
+                        Toast.makeText(ListaTrayectoActivity.this, "Error de red: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 
     private void configurarBuscador() {
