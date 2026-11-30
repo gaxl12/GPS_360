@@ -21,4 +21,9 @@
     <string name="apellido">Apellido paterno: %1$s</string>
     <string name="correo">Correo electrónico: %1$s</string>
     <string name="perfil">Id de perfil: %1$s</string>
+    <string name="registrar_coordenadas">Registrar coordenadas</string>
+    <string name="ver_trayectos">Ver trayectos</string>
+    <string name="ver_mapa">Ver mapa</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="modulo_en_preparacion">Módulo en preparación</string>
 </resources>

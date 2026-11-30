@@ -1,7 +1,10 @@
 package mx.edu.uth.gps360;
 
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,5 +46,24 @@ public class MenuPrincipalActivity extends AppCompatActivity {
                 .setText(getString(R.string.correo, correo));
         ((TextView) findViewById(R.id.textoPerfil))
                 .setText(getString(R.string.perfil, String.valueOf(idPerfil)));
+
+        String[] elementos = new String[]{
+                getString(R.string.registrar_coordenadas),
+                getString(R.string.ver_trayectos),
+                getString(R.string.ver_mapa),
+                getString(R.string.cerrar_sesion)
+        };
+
+        ListView listaMenu = findViewById(R.id.lista_menu);
+        ArrayAdapter<String> adaptador = new ArrayAdapter<>(
+                this, android.R.layout.simple_list_item_1, elementos);
+        listaMenu.setAdapter(adaptador);
+        listaMenu.setOnItemClickListener((adapterView, view, position, id) -> {
+            if (position == 3) {
+                finish();
+            } else {
+                Toast.makeText(this, R.string.modulo_en_preparacion, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }
