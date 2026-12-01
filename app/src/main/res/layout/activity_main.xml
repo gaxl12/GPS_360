@@ -24,8 +24,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/bienvenida_titulo"
-        android:textSize="34sp"
-        android:textStyle="bold"
+        android:textAppearance="@style/TextAppearance.GPS360.Titulo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/logo" />
@@ -36,7 +35,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="@string/bienvenida_subtitulo"
-        android:textSize="16sp"
+        android:textAppearance="@style/TextAppearance.GPS360.Subtitulo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tituloApp" />

@@ -3,17 +3,25 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Paleta GPS 360 -->
+    <!-- Paleta GPS 360 (modo claro) -->
     <color name="gps_primary">#FF1565C0</color>
-    <color name="gps_primary_dark">#FF0D47A1</color>
-    <color name="gps_primary_light">#FFE3F2FD</color>
+    <color name="gps_on_primary">#FFFFFFFF</color>
+    <color name="gps_primary_container">#FFE3F2FD</color>
+    <color name="gps_on_primary_container">#FF0D47A1</color>
+
     <color name="gps_secondary">#FF2E7D32</color>
-    <color name="gps_secondary_light">#FFE8F5E9</color>
-    <color name="gps_accent">#FFFFB300</color>
+    <color name="gps_on_secondary">#FFFFFFFF</color>
+    <color name="gps_secondary_container">#FFE8F5E9</color>
+    <color name="gps_on_secondary_container">#FF1B5E20</color>
+
+    <color name="gps_tertiary">#FFFFB300</color>
+    <color name="gps_on_tertiary">#FF1A1A1A</color>
+
     <color name="gps_background">#FFF5F7FA</color>
     <color name="gps_surface">#FFFFFFFF</color>
-    <color name="gps_text_primary">#FF1A1A1A</color>
-    <color name="gps_text_secondary">#FF5F6368</color>
+    <color name="gps_on_surface">#FF1A1A1A</color>
+    <color name="gps_on_surface_variant">#FF5F6368</color>
     <color name="gps_outline">#FFDADCE0</color>
     <color name="gps_error">#FFB3261E</color>
+    <color name="gps_on_error">#FFFFFFFF</color>
 </resources>

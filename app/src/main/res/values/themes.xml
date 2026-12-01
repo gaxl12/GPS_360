@@ -1,9 +1,49 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Tema base: claro u oscuro según el sistema (colores en values-night) -->
     <style name="Base.Theme.GPS_360" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/gps_primary</item>
+        <item name="colorOnPrimary">@color/gps_on_primary</item>
+        <item name="colorPrimaryContainer">@color/gps_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/gps_on_primary_container</item>
+
+        <item name="colorSecondary">@color/gps_secondary</item>
+        <item name="colorOnSecondary">@color/gps_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/gps_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/gps_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/gps_tertiary</item>
+        <item name="colorOnTertiary">@color/gps_on_tertiary</item>
+
+        <item name="colorSurface">@color/gps_surface</item>
+        <item name="colorOnSurface">@color/gps_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/gps_on_surface_variant</item>
+        <item name="colorOutline">@color/gps_outline</item>
+        <item name="colorError">@color/gps_error</item>
+        <item name="colorOnError">@color/gps_on_error</item>
+
+        <item name="android:colorBackground">@color/gps_background</item>
+        <item name="android:textColorPrimary">@color/gps_on_surface</item>
+        <item name="android:textColorSecondary">@color/gps_on_surface_variant</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <style name="Theme.GPS_360" parent="Base.Theme.GPS_360" />
+
+    <!-- Tipografía global -->
+    <style name="TextAppearance.GPS360.Titulo" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.GPS360.Subtitulo" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.GPS360.Dato" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
 </resources>

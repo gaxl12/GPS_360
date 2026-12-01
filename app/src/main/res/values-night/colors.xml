@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta GPS 360 (modo oscuro) -->
+    <color name="gps_primary">#FF90CAF9</color>
+    <color name="gps_on_primary">#FF0D2B4A</color>
+    <color name="gps_primary_container">#FF0D2B4A</color>
+    <color name="gps_on_primary_container">#FFE3F2FD</color>
+
+    <color name="gps_secondary">#FF81C784</color>
+    <color name="gps_on_secondary">#FF0D2B1A</color>
+    <color name="gps_secondary_container">#FF1B3320</color>
+    <color name="gps_on_secondary_container">#FFA5D6A7</color>
+
+    <color name="gps_tertiary">#FFFFD54F</color>
+    <color name="gps_on_tertiary">#FF3A2E00</color>
+
+    <color name="gps_background">#FF121212</color>
+    <color name="gps_surface">#FF1E1E1E</color>
+    <color name="gps_on_surface">#FFF2F2F2</color>
+    <color name="gps_on_surface_variant">#FFB0B3B8</color>
+    <color name="gps_outline">#FF3A3F44</color>
+    <color name="gps_error">#FFF2B8B5</color>
+    <color name="gps_on_error">#FF601410</color>
+</resources>
