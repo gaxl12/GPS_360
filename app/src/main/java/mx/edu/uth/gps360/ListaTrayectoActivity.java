@@ -101,11 +101,16 @@ public class ListaTrayectoActivity extends AppCompatActivity {
                 .enqueue(new Callback<RenombrarTrayectoResponse>() {
                     @Override
                     public void onResponse(Call<RenombrarTrayectoResponse> call, Response<RenombrarTrayectoResponse> response) {
-                        if (response.isSuccessful() && response.body() != null) {
-                            Toast.makeText(ListaTrayectoActivity.this, "Trayecto renombrado", Toast.LENGTH_SHORT).show();
+                        RenombrarTrayectoResponse datos = response.body();
+                        if (response.isSuccessful() && datos != null && datos.isRenombrado()) {
+                            String mensaje = datos.getMensaje() != null
+                                    ? datos.getMensaje() : "Trayecto renombrado";
+                            Toast.makeText(ListaTrayectoActivity.this, mensaje, Toast.LENGTH_SHORT).show();
                             cargarTrayectos();
                         } else {
-                            Toast.makeText(ListaTrayectoActivity.this, "No se pudo renombrar", Toast.LENGTH_SHORT).show();
+                            String mensaje = datos != null && datos.getMensaje() != null
+                                    ? datos.getMensaje() : "No se pudo renombrar";
+                            Toast.makeText(ListaTrayectoActivity.this, mensaje, Toast.LENGTH_SHORT).show();
                         }
                     }
 
@@ -130,11 +135,16 @@ public class ListaTrayectoActivity extends AppCompatActivity {
                 .enqueue(new Callback<EliminarTrayectoResponse>() {
                     @Override
                     public void onResponse(Call<EliminarTrayectoResponse> call, Response<EliminarTrayectoResponse> response) {
-                        if (response.isSuccessful() && response.body() != null) {
-                            Toast.makeText(ListaTrayectoActivity.this, "Trayecto eliminado", Toast.LENGTH_SHORT).show();
+                        EliminarTrayectoResponse datos = response.body();
+                        if (response.isSuccessful() && datos != null && datos.isEliminado()) {
+                            String mensaje = datos.getMensaje() != null
+                                    ? datos.getMensaje() : "Trayecto eliminado";
+                            Toast.makeText(ListaTrayectoActivity.this, mensaje, Toast.LENGTH_SHORT).show();
                             cargarTrayectos();
                         } else {
-                            Toast.makeText(ListaTrayectoActivity.this, "No se pudo eliminar", Toast.LENGTH_SHORT).show();
+                            String mensaje = datos != null && datos.getMensaje() != null
+                                    ? datos.getMensaje() : "No se pudo eliminar";
+                            Toast.makeText(ListaTrayectoActivity.this, mensaje, Toast.LENGTH_SHORT).show();
                         }
                     }
 
