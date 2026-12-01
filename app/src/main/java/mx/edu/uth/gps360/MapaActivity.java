@@ -55,6 +55,7 @@ public class MapaActivity extends AppCompatActivity {
     private TextView tvSubtituloMapa;
     private TextView tvDistancia;
     private TextView tvDuracion;
+    private TextView tvPuntosMapa;
     private TextView tvEstadoMapa;
     private ProgressBar progressBarMapa;
 
@@ -76,6 +77,7 @@ public class MapaActivity extends AppCompatActivity {
         tvSubtituloMapa = findViewById(R.id.tvSubtituloMapa);
         tvDistancia = findViewById(R.id.tvDistancia);
         tvDuracion = findViewById(R.id.tvDuracion);
+        tvPuntosMapa = findViewById(R.id.tvPuntosMapa);
         tvEstadoMapa = findViewById(R.id.tvEstadoMapa);
         progressBarMapa = findViewById(R.id.progressBarMapa);
 
@@ -249,7 +251,10 @@ public class MapaActivity extends AppCompatActivity {
         String duracionStr = calcularDuracion(puntosValidos);
         tvDuracion.setText(duracionStr);
 
-        // 6. ENCUADRE DE LA RUTA Y CENTRADO AUTOMÁTICO
+        // 6. ACTUALIZAR CANTIDAD DE PUNTOS VÁLIDOS
+        tvPuntosMapa.setText(puntosGeo.size() + " puntos");
+
+        // 7. ENCUADRE DE LA RUTA Y CENTRADO AUTOMÁTICO
         boundingBoxRuta = BoundingBox.fromGeoPoints(puntosGeo);
         centrarRecorrido();
 
@@ -348,6 +353,9 @@ public class MapaActivity extends AppCompatActivity {
         boundingBoxRuta = null;
         tvDistancia.setText("--");
         tvDuracion.setText("--");
+        if (tvPuntosMapa != null) {
+            tvPuntosMapa.setText("0 puntos");
+        }
         mapView.invalidate();
 
         tvEstadoMapa.setText(mensaje);
