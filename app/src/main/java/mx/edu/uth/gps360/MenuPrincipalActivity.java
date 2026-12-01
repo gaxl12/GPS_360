@@ -50,7 +50,7 @@ public class MenuPrincipalActivity extends AppCompatActivity {
 
         String[] elementos = new String[]{
                 getString(R.string.registrar_coordenadas),
-                getString(R.string .ver_trayectos),
+                getString(R.string.ver_trayectos),
                 getString(R.string.ver_mapa),
                 getString(R.string.cerrar_sesion)
         };
