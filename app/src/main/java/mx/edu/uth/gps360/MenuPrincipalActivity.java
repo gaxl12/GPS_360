@@ -13,7 +13,18 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.List;
+
+import mx.edu.uth.gps360.dto.Trayecto;
+import mx.edu.uth.gps360.dto.TrayectoResponse;
+import mx.edu.uth.gps360.ws.ApiClient;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 public class MenuPrincipalActivity extends AppCompatActivity {
+
+    private boolean consultandoMapa = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,15 +75,69 @@ public class MenuPrincipalActivity extends AppCompatActivity {
                 Intent i = new Intent(this, TrayectoActivity.class);
                 i.putExtra("usuario", usuario);
                 startActivity(i);
-            } else if (position == 1 || position == 2) {
+            } else if (position == 1) {
                 Intent i = new Intent(this, ListaTrayectoActivity.class);
                 i.putExtra("usuario", usuario);
                 startActivity(i);
+            } else if (position == 2) {
+                if (!consultandoMapa) {
+                    consultandoMapa = true;
+                    abrirMapaUltimoTrayecto(usuario);
+                }
             } else if (position == 3) {
                 finish();
-            } else {
-                Toast.makeText(this, R.string.modulo_en_preparacion, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void abrirMapaUltimoTrayecto(String usuario) {
+        Toast.makeText(this, R.string.buscando_ultimo_trayecto, Toast.LENGTH_SHORT).show();
+
+        ApiClient.getService().consultarTrayectos(usuario).enqueue(new Callback<TrayectoResponse>() {
+            @Override
+            public void onResponse(Call<TrayectoResponse> call, Response<TrayectoResponse> response) {
+                consultandoMapa = false;
+                TrayectoResponse datos = response.body();
+                if (response.isSuccessful() && datos != null && datos.getTrayectos() != null
+                        && !datos.getTrayectos().isEmpty()) {
+                    Trayecto ultimo = buscarUltimoTrayecto(datos.getTrayectos());
+                    if (ultimo != null) {
+                        Intent i = new Intent(MenuPrincipalActivity.this, MapaActivity.class);
+                        i.putExtra("usuario", usuario);
+                        i.putExtra("trayecto", ultimo.getNombre());
+                        startActivity(i);
+                        return;
+                    }
+                }
+                Toast.makeText(MenuPrincipalActivity.this, R.string.sin_trayectos, Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onFailure(Call<TrayectoResponse> call, Throwable t) {
+                consultandoMapa = false;
+                Toast.makeText(MenuPrincipalActivity.this, R.string.error_conexion, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private Trayecto buscarUltimoTrayecto(List<Trayecto> trayectos) {
+        Trayecto ultimo = null;
+        for (Trayecto trayecto : trayectos) {
+            if (trayecto == null || trayecto.getNombre() == null
+                    || trayecto.getNombre().trim().isEmpty()) {
+                continue;
+            }
+            if (ultimo == null) {
+                ultimo = trayecto;
+                continue;
+            }
+            String fecha = trayecto.getFechaCreacion() != null ? trayecto.getFechaCreacion() : "";
+            String fechaUltimo = ultimo.getFechaCreacion() != null ? ultimo.getFechaCreacion() : "";
+            int comparacion = fecha.compareTo(fechaUltimo);
+            if (comparacion > 0 || (comparacion == 0 && trayecto.getId() > ultimo.getId())) {
+                ultimo = trayecto;
+            }
+        }
+        return ultimo;
     }
 }

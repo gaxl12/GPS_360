@@ -25,5 +25,6 @@
     <string name="ver_trayectos">Ver trayectos</string>
     <string name="ver_mapa">Ver mapa</string>
     <string name="cerrar_sesion">Cerrar sesión</string>
-    <string name="modulo_en_preparacion">Módulo en preparación</string>
+    <string name="buscando_ultimo_trayecto">Buscando el último trayecto…</string>
+    <string name="sin_trayectos">Aún no tienes trayectos registrados</string>
 </resources>
