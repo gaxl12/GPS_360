@@ -168,9 +168,9 @@ public class MapaActivity extends AppCompatActivity {
                             lat >= -90.0 && lat <= 90.0 &&
                             lon >= -180.0 && lon <= 180.0) {
 
-                        Date dateParsed = parseFecha(c.getFechaReguistro());
+                        Date dateParsed = parseFecha(c.getFechaRegistro());
                         GeoPoint point = new GeoPoint(lat, lon);
-                        puntosValidos.add(new PuntoValido(point, c.getFechaReguistro(), dateParsed));
+                        puntosValidos.add(new PuntoValido(point, c.getFechaRegistro(), dateParsed));
                     }
                 } catch (NumberFormatException e) {
                     // Ignorar coordenada con formato numérico inválido

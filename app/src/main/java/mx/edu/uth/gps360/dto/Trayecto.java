@@ -1,9 +1,12 @@
 package mx.edu.uth.gps360.dto;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Trayecto {
     private int id;
     private String usuario;
     private String nombre;
+    @SerializedName("fecha_creacion")
     private String fechaCreacion;
     private int puntos;
 
