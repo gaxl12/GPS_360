@@ -22,10 +22,14 @@ Aplicación de registro de trayectos con GPS. La versión 2.0 es una evolución 
 
 ## Capturas de pantalla de la versión 2.0
 
-![Inicio y Menú](docs/capturas/01-inicio-menu.png)
+| Login | Inicio y Menú |
+|:---:|:---:|
+| <img src="docs/capturas/01-login.png" width="260" alt="Login"> | <img src="docs/capturas/02-inicio-menu.png" width="260" alt="Inicio y Menú"> |
 
-![Captura](docs/capturas/02-captura.png)
+| Captura | Lista y Gestión |
+|:---:|:---:|
+| <img src="docs/capturas/03-captura.png" width="260" alt="Captura"> | <img src="docs/capturas/04-lista.png" width="260" alt="Lista y Gestión"> |
 
-![Lista y Gestión](docs/capturas/03-lista-gestion.png)
-
-![Mapa](docs/capturas/04-mapa.png)
+<p align="center">
+  <img src="docs/capturas/05-mapa.png" width="260" alt="Mapa">
+</p>
