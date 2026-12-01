@@ -30,9 +30,10 @@
             android:hint="Buscar trayecto..."
             android:textColorHint="?attr/colorOnSurfaceVariant"
             android:drawableStart="@android:drawable/ic_menu_search"
+            android:drawableTint="?attr/colorOnSurfaceVariant"
             android:drawablePadding="8dp"
             android:paddingHorizontal="12dp"
-            android:background="@android:drawable/edit_text"
+            android:background="?android:attr/editTextBackground"
             android:backgroundTint="?attr/colorPrimary"
             android:inputType="text"
             android:maxLines="1" />
