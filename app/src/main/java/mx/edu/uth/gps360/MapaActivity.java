@@ -1,8 +1,6 @@
 package mx.edu.uth.gps360;
 
-import android.graphics.Color;
-import android.os.Bundle;
-import android.view.View;
+import android.os.Bundle;import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -206,7 +204,7 @@ public class MapaActivity extends AppCompatActivity {
         // 1. DIBUJAR POLILÍNEA CON COLOR Y GROSOR PERSONALIZADO
         Polyline polyline = new Polyline(mapView);
         polyline.setPoints(puntosGeo);
-        polyline.getOutlinePaint().setColor(Color.parseColor("#1976D2")); // Azul personalizado
+        polyline.getOutlinePaint().setColor(ContextCompat.getColor(this, R.color.gps_primary));
         polyline.getOutlinePaint().setStrokeWidth(8.0f);  // Grosor visible
         polyline.setTitle("Recorrido: " + trayecto);
         mapView.getOverlays().add(polyline);

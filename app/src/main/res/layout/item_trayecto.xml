@@ -5,6 +5,7 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="12dp"
     android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="?attr/colorSurface"
     app:cardCornerRadius="12dp"
     app:cardElevation="4dp">
 
@@ -26,9 +27,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Nombre del trayecto"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="#212121" />
+                android:textAppearance="@style/TextAppearance.GPS360.DatoDestacado" />
 
             <TextView
                 android:id="@+id/tvFechaTrayecto"
@@ -36,8 +35,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="30 Nov 2026 • 10:00 AM"
-                android:textSize="14sp"
-                android:textColor="#757575" />
+                android:textAppearance="@style/TextAppearance.GPS360.DatoSecundario" />
 
             <TextView
                 android:id="@+id/tvPuntosTrayecto"
@@ -45,8 +43,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="0 puntos registrados"
-                android:textSize="12sp"
-                android:textColor="#1976D2" />
+                android:textAppearance="@style/TextAppearance.GPS360.DatoSecundario"
+                android:textColor="?attr/colorPrimary" />
         </LinearLayout>
 
         <ImageButton
@@ -55,6 +53,7 @@
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_more"
+            android:tint="?attr/colorOnSurfaceVariant"
             android:contentDescription="Opciones" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

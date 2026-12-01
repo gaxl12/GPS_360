@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA"
+    android:background="?android:attr/colorBackground"
     tools:context=".MapaActivity">
 
     <!-- Mapa principal -->
@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:padding="16dp"
-        android:background="#FFFFFF"
+        android:background="?attr/colorSurface"
         android:elevation="6dp"
         android:orientation="vertical"
         app:layout_constraintTop_toTopOf="parent"
@@ -37,9 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Mapa del recorrido"
-            android:textColor="#172B4D"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.GPS360.TituloSeccion" />
 
         <TextView
             android:id="@+id/tvSubtituloMapa"
@@ -47,8 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Cargando datos..."
-            android:textColor="#64748B"
-            android:textSize="13sp"
+            android:textAppearance="@style/TextAppearance.GPS360.DatoSecundario"
             android:visibility="gone"
             tools:visibility="visible" />
     </LinearLayout>
@@ -72,11 +69,11 @@
         android:layout_height="wrap_content"
         android:layout_margin="32dp"
         android:padding="16dp"
-        android:background="#FFFFFF"
+        android:background="?attr/colorSurface"
         android:elevation="8dp"
         android:gravity="center"
-        android:textColor="#E53935"
-        android:textSize="14sp"
+        android:textColor="?attr/colorError"
+        android:textAppearance="@style/TextAppearance.GPS360.DatoSecundario"
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -92,7 +89,7 @@
         android:layout_margin="16dp"
         android:padding="16dp"
         android:orientation="vertical"
-        android:background="#FFFFFF"
+        android:background="?attr/colorSurface"
         android:elevation="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -102,9 +99,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="RESUMEN DEL RECORRIDO"
-            android:textColor="#64748B"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.GPS360.Etiqueta" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -122,17 +117,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Distancia"
-                    android:textColor="#64748B"
-                    android:textSize="13sp" />
+                    android:textAppearance="@style/TextAppearance.GPS360.DatoSecundario" />
 
                 <TextView
                     android:id="@+id/tvDistancia"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-- km"
-                    android:textColor="#172B4D"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.GPS360.Cifra" />
             </LinearLayout>
 
             <LinearLayout
@@ -145,17 +137,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Duración"
-                    android:textColor="#64748B"
-                    android:textSize="13sp" />
+                    android:textAppearance="@style/TextAppearance.GPS360.DatoSecundario" />
 
                 <TextView
                     android:id="@+id/tvDuracion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="--"
-                    android:textColor="#172B4D"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.GPS360.Cifra" />
             </LinearLayout>
         </LinearLayout>
 
