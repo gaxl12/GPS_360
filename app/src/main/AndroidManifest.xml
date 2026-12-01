@@ -29,6 +29,10 @@
             android:name=".MenuPrincipalActivity"
             android:exported="false" />
         <activity
+            android:name=".MapaActivity"
+            android:exported="false" />
+        <activity
+
             android:name=".TrayectoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

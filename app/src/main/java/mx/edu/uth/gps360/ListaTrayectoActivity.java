@@ -1,6 +1,7 @@
 package mx.edu.uth.gps360;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -49,6 +50,16 @@ public class ListaTrayectoActivity extends AppCompatActivity {
 
         rvTrayectos.setLayoutManager(new LinearLayoutManager(this));
         adapter = new TrayectoAdapter(listaFiltrada, new TrayectoAdapter.OnTrayectoActionListener() {
+            @Override
+            public void onSeleccionar(Trayecto trayecto) {
+                if (trayecto != null && trayecto.getNombre() != null) {
+                    Intent intent = new Intent(ListaTrayectoActivity.this, MapaActivity.class);
+                    intent.putExtra("usuario", usuarioActual);
+                    intent.putExtra("trayecto", trayecto.getNombre());
+                    startActivity(intent);
+                }
+            }
+
             @Override
             public void onRenombrar(Trayecto trayecto) {
                 mostrarDialogoRenombrar(trayecto);

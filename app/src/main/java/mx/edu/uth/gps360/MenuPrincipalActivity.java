@@ -62,11 +62,15 @@ public class MenuPrincipalActivity extends AppCompatActivity {
         listaMenu.setOnItemClickListener((adapterView, view, position, id) -> {
             if (position == 0) {
                 Intent i = new Intent(this, TrayectoActivity.class);
-                i.putExtra("usuario",usuario);
+                i.putExtra("usuario", usuario);
                 startActivity(i);
-            } else if (position==3) {
+            } else if (position == 1 || position == 2) {
+                Intent i = new Intent(this, ListaTrayectoActivity.class);
+                i.putExtra("usuario", usuario);
+                startActivity(i);
+            } else if (position == 3) {
                 finish();
-            }else{
+            } else {
                 Toast.makeText(this, R.string.modulo_en_preparacion, Toast.LENGTH_SHORT).show();
             }
         });

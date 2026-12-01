@@ -18,6 +18,7 @@ import mx.edu.uth.gps360.dto.Trayecto;
 public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.ViewHolder> {
 
     public interface OnTrayectoActionListener {
+        void onSeleccionar(Trayecto trayecto);
         void onRenombrar(Trayecto trayecto);
         void onEliminar(Trayecto trayecto);
     }
@@ -50,6 +51,12 @@ public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.ViewHo
         holder.tvNombre.setText(item.getNombre());
         holder.tvFecha.setText(formatearFecha(item.getFechaCreacion()));
         holder.tvPuntos.setText(item.getPuntos() + " puntos GPS");
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onSeleccionar(item);
+            }
+        });
 
         holder.btnOpciones.setOnClickListener(v -> {
             PopupMenu popup = new PopupMenu(v.getContext(), holder.btnOpciones);
