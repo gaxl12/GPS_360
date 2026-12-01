@@ -1,6 +1,18 @@
 # GPS 360 — Versión 2.0
 
-Aplicación de registro de trayectos con GPS. La versión 2.0 es una evolución del proyecto en equipo: incluye una pantalla de inicio y menú rediseñados, captura de trayectos con cronómetro y puntos en vivo, una lista de trayectos con buscador y orden, un mapa con marcadores personalizados y la gestión de trayectos (eliminar y renombrar), todo integrado con el servicio web de la app.
+<p align="center">
+  <img src="docs/capturas/02-inicio-menu.png" width="220" alt="GPS 360 Logo">
+</p>
+
+<p align="center">
+  <a href="https://github.com/gaxl12/GPS_360"><img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android"></a>
+  <a href="https://github.com/gaxl12/GPS_360"><img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java"></a>
+  <a href="https://github.com/gaxl12/GPS_360"><img src="https://img.shields.io/badge/OSMDroid-2E7D32?style=for-the-badge&logo=openstreetmap&logoColor=white" alt="OSMDroid"></a>
+  <a href="https://github.com/gaxl12/GPS_360"><img src="https://img.shields.io/badge/Retrofit-009688?style=for-the-badge&logo=square&logoColor=white" alt="Retrofit"></a>
+  <a href="https://github.com/gaxl12/GPS_360"><img src="https://img.shields.io/badge/UTH-0D47A1?style=for-the-badge&logo=edu&logoColor=white" alt="UTH"></a>
+</p>
+
+> **Descripción del proyecto:** Aplicación Android para el registro y gestión de trayectos GPS. Versión 2.0: login, captura con cronómetro y puntos en vivo, lista con buscador y orden, mapa con marcadores y botón centrar, y gestión (eliminar/renombrar). Proyecto final curso UTH, desarrollado por Gael, Raúl, Ricardo y David.
 
 ## Integrantes del equipo y módulo de cada uno
 
