@@ -97,7 +97,9 @@ public class MapaActivity extends AppCompatActivity {
         }
 
         if (usuario == null || usuario.trim().isEmpty()) {
-            usuario = "cjuarez";
+            mostrarErrorEstado("No se recibió el usuario para consultar el trayecto.");
+            btnCentrarRuta.setEnabled(false);
+            return;
         }
 
         if (trayecto != null && !trayecto.trim().isEmpty()) {

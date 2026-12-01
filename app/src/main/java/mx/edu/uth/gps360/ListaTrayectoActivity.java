@@ -33,15 +33,18 @@ public class ListaTrayectoActivity extends AppCompatActivity {
     private TrayectoAdapter adapter;
     private List<Trayecto> listaOriginal = new ArrayList<>();
     private List<Trayecto> listaFiltrada = new ArrayList<>();
-    private String usuarioActual = "cjuarez";
+    private String usuarioActual;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lista_trayecto);
 
-        if (getIntent().hasExtra("usuario")) {
-            usuarioActual = getIntent().getStringExtra("usuario");
+        usuarioActual = getIntent().getStringExtra("usuario");
+        if (usuarioActual == null || usuarioActual.trim().isEmpty()) {
+            Toast.makeText(this, "No se recibió el usuario", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
         }
 
         rvTrayectos = findViewById(R.id.rvTrayectos);
